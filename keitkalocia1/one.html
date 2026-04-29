@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>1 курс | Портфолио Екатерины</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #1a0406; color: #f0dbd4; line-height: 1.45; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 2rem 2rem; }
+        .star-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
+        .star-link {
+            background: #3d1518; width: 140px; height: 140px;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            transition: 0.25s; text-decoration: none; color: #f5cfc5; font-weight: 800; font-size: 0.6rem; /* было 1.2rem — уменьшено в 2 раза */
+        }
+        .star-link:hover { transform: scale(1.05); background: #872e28; color: white; }
+        .page-title { font-size: 2.2rem; color: #e6a28f; margin: 1rem 0 1.5rem 0; border-left: 5px solid #b53b2c; padding-left: 1rem; }
+        .gallery-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; }
+        .cert-card { background: rgba(30, 10, 12, 0.85); border: 1px solid #8f2e24; padding: 1rem; flex: 1 1 250px; text-align: center; }
+        .cert-card img { max-width: 100%; height: auto; border: 1px solid #ac463b; cursor: pointer; transition: transform 0.2s; }
+        .cert-card img:hover { transform: scale(1.02); }
+        .footer-contacts { margin-top: 3rem; background: #240c0e; padding: 1.2rem; text-align: center; border-top: 2px solid #8b2a1f; }
+        @media (max-width: 700px) { .star-link { width: 110px; height: 110px; font-size: 0.45rem; } } /* было 0.9rem — уменьшено в 2 раза */
+    </style>
+    <script>
+        function enlargeImage(img) {
+            if (img.style.transform === 'scale(1.5)') {
+                img.style.transform = 'scale(1)';
+                img.style.zIndex = '1';
+            } else {
+                img.style.transform = 'scale(1.5)';
+                img.style.zIndex = '100';
+                img.style.position = 'relative';
+            }
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <div class="star-nav">
+        <a href="index.html" class="star-link">Главная</a>
+        <a href="ty.html" class="star-link">2 курс</a>
+        <a href="tri.html" class="star-link">3 курс</a>
+        <a href="he.html" class="star-link">4 курс</a>
+        <a href="proect.html" class="star-link">Проекты</a>
+        <a href="contact.html" class="star-link">Контакты</a>
+    </div>
+
+    <h1 class="page-title">🏅 Грамоты за 1 курс</h1>
+    <div class="gallery-grid">
+        <div class="cert-card"><img src="foto/грамоты/0a203347-ffd0-4f56-96f8-16f0ebbd241c.jpg" alt="грамота1" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты/2f410e6c-5af9-49d0-8e8a-8a37fca36b0c.jpg" alt="грамота2" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты/346e82f0-916b-4432-a07a-2d7c40af7419.jpg" alt="грамота3" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты/6531c839-259d-4f5c-9894-22992a1f9c72.jpg" alt="грамота4" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты/fe0dd102-488f-445c-af33-5d48a4d105af.jpg" alt="грамота5" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты/9d719394-b08d-4de9-863e-e065851c7451.jpg" alt="грамота6" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты/b3360615-d24c-4170-9385-24968b73645a.jpg" alt="грамота7" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты/e9b02362-29e8-4e92-96f8-5dfa60286ff9.jpg" alt="грамота8" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты/ebee7cd2-d950-4757-818a-e18dc484e4ba.jpg" alt="грамота9" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты/msg-1001602278957-1241 (5).jpg" alt="грамота10" onclick="enlargeImage(this)"></div>
+    </div>
+
+    <div class="footer-contacts">
+        <p>📞 8 (924) 746-61-85 | ✉️ kalosaekaterina@gmail.com</p>
+    </div>
+</div>
+</body>
+</html>

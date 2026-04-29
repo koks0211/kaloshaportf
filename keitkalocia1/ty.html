@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>2 курс | Портфолио Екатерины</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #1a0406; color: #f0dbd4; line-height: 1.45; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 2rem 2rem; }
+        .star-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
+        .star-link {
+            background: #3d1518; width: 140px; height: 140px;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            transition: 0.25s; text-decoration: none; color: #f5cfc5; font-weight: 800; font-size: 0.6rem; /* было 1.2rem — уменьшено в 2 раза */
+        }
+        .star-link:hover { transform: scale(1.05); background: #872e28; color: white; }
+        .page-title { font-size: 2.2rem; color: #e6a28f; margin: 1rem 0 1.5rem 0; border-left: 5px solid #b53b2c; padding-left: 1rem; }
+        .gallery-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; }
+        .cert-card { background: rgba(30, 10, 12, 0.85); border: 1px solid #8f2e24; padding: 1rem; flex: 1 1 250px; text-align: center; }
+        .cert-card img { max-width: 100%; height: auto; border: 1px solid #ac463b; cursor: pointer; transition: transform 0.2s; }
+        .cert-card img:hover { transform: scale(1.02); }
+        .footer-contacts { margin-top: 3rem; background: #240c0e; padding: 1.2rem; text-align: center; border-top: 2px solid #8b2a1f; }
+        @media (max-width: 700px) { .star-link { width: 110px; height: 110px; font-size: 0.45rem; } } /* было 0.9rem — уменьшено в 2 раза */
+    </style>
+    <script>
+        function enlargeImage(img) {
+            if (img.style.transform === 'scale(1.5)') { img.style.transform = 'scale(1)'; img.style.zIndex = '1'; }
+            else { img.style.transform = 'scale(1.5)'; img.style.zIndex = '100'; img.style.position = 'relative'; }
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <div class="star-nav">
+        <a href="index.html" class="star-link">Главная</a>
+        <a href="one.html" class="star-link">1 курс</a>
+        <a href="tri.html" class="star-link">3 курс</a>
+        <a href="he.html" class="star-link">4 курс</a>
+        <a href="proect.html" class="star-link">Проекты</a>
+        <a href="contact.html" class="star-link">Контакты</a>
+    </div>
+
+    <h1 class="page-title">🏅 Грамоты за 2 курс</h1>
+    <div class="gallery-grid">
+        <div class="cert-card"><img src="foto/грамоты 2 курс/0792b012-3013-4100-854e-4d274d2c5b11.jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/1 (1).jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/2.jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/3.jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/27581c9c-0f7a-4014-92c7-fb8db22f14dd.jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/4.jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/5.png" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/51a34cb1-ef25-4c12-bdc5-0b464edc8d8f.jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/6.png" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/7.png" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/71c44ac5-5322-4873-8388-d818d5c3c966.jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/ce7614c8-4b4b-44fe-a42d-ae81d69eb61c.jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/msg-1001602278957-1244 (5).jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/d0c9e9e4-f4c4-4e66-9c89-5f64c7964993.jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/msg-1001602278957-1245 (5).jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/msg-1001602278957-1242 (5).jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/msg-1001602278957-1246 (5).jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/msg-1001602278957-1237 (3).jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/msg-1001602278957-1238 (3).jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/msg-1001602278957-1239 (3).jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/msg-1001602278957-1243 (5).jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+        <div class="cert-card"><img src="foto/грамоты 2 курс/msg-1001602278957-1240 (3).jpg" alt="грамота" onclick="enlargeImage(this)"></div>
+    </div>
+
+    <div class="footer-contacts">
+        <p>📞 8 (924) 746-61-85 | ✉️ kalosaekaterina@gmail.com</p>
+    </div>
+</div>
+</body>
+</html>

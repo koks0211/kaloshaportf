@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Проекты | Портфолио Екатерины</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a0406;
+            color: #f0dbd4;
+            line-height: 1.45;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem;
+        }
+
+        /* звездная навигация */
+        .star-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .star-link {
+            background: #3d1518;
+            width: 140px;
+            height: 140px;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: 0.25s;
+            text-decoration: none;
+            color: #f5cfc5;
+            font-weight: 800;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            padding: 0 0.3rem;
+        }
+
+        .star-link:hover {
+            transform: scale(1.05);
+            background: #872e28;
+            color: white;
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            color: #e6a28f;
+            margin: 1rem 0 1.8rem 0;
+            border-left: 5px solid #b53b2c;
+            padding-left: 1rem;
+        }
+
+        /* секции проектов */
+        .project-section {
+            background: rgba(30, 10, 12, 0.85);
+            border: 1px solid #8f2e24;
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            backdrop-filter: blur(2px);
+            transition: box-shadow 0.2s;
+        }
+
+        .project-section h2 {
+            color: #e6a28f;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            color: #f0cbc1;
+            border-left: 3px solid #b53b2c;
+            padding-left: 0.8rem;
+        }
+
+        /* ГЛАВНОЕ: равномерная сетка для картинок — ровные ряды, одинаковые отступы */
+        .images-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            align-items: start;
+            justify-items: center;
+            margin-top: 0.5rem;
+        }
+
+        /* каждая картинка занимает всё пространство ячейки, сохраняя пропорции */
+        .project-image {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            object-fit: contain;
+            border: 1px solid #ac463b;
+            background: #2a1215;
+            padding: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-image:hover {
+            transform: scale(1.01);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+            border-color: #e07a64;
+        }
+
+        /* футер */
+        .footer-contacts {
+            margin-top: 3rem;
+            background: #240c0e;
+            padding: 1.2rem;
+            text-align: center;
+            border-top: 2px solid #8b2a1f;
+            border-radius: 20px 20px 0 0;
+            font-weight: 500;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #5a221c;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 24px;
+            z-index: 1000;
+            transition: 0.2s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-to-top:hover {
+            background: #872e28;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .star-link {
+                width: 100px;
+                height: 100px;
+                font-size: 0.65rem;
+            }
+            .page-title {
+                font-size: 1.8rem;
+            }
+            .project-section h2 {
+                font-size: 1.4rem;
+            }
+            .images-container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .images-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .project-image {
+                max-width: 100%;
+            }
+        }
+    </style>
+    <script>
+        // увеличение картинки при клике (без смещения сетки)
+        function enlargeImage(img) {
+            if (img.classList && img.classList.contains('zoomed')) {
+                img.classList.remove('zoomed');
+                img.style.transform = '';
+                img.style.zIndex = '';
+                img.style.position = '';
+                img.style.boxShadow = '';
+            } else {
+                // перед увеличением сбрасываем у всех других картинок их увеличенное состояние, чисто для аккуратности
+                document.querySelectorAll('.project-image.zoomed').forEach(im => {
+                    im.classList.remove('zoomed');
+                    im.style.transform = '';
+                    im.style.zIndex = '';
+                    im.style.position = '';
+                });
+                img.classList.add('zoomed');
+                img.style.transform = 'scale(1.45)';
+                img.style.zIndex = '200';
+                img.style.position = 'relative';
+                img.style.boxShadow = '0 20px 30px rgba(0,0,0,0.5)';
+            }
+        }
+        // сброс масштаба при скролле (опционально — чтобы не мешалось)
+        window.addEventListener('scroll', function() {
+            let zoomedImg = document.querySelector('.project-image.zoomed');
+            if (zoomedImg) {
+                zoomedImg.classList.remove('zoomed');
+                zoomedImg.style.transform = '';
+                zoomedImg.style.zIndex = '';
+                zoomedImg.style.position = '';
+            }
+            let btn = document.getElementById('backToTop');
+            if (btn) {
+                btn.style.display = window.pageYOffset > 300 ? 'flex' : 'none';
+            }
+        });
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <!-- звездное меню навигации -->
+    <div class="star-nav">
+        <a href="index.html" class="star-link">Главная</a>
+        <a href="one.html" class="star-link">1 курс</a>
+        <a href="ty.html" class="star-link">2 курс</a>
+        <a href="tri.html" class="star-link">3 курс</a>
+        <a href="he.html" class="star-link">4 курс</a>
+        <a href="contact.html" class="star-link">Контакты</a>
+    </div>
+
+    <h1 class="page-title">🕸️ Портфолио проектов</h1>
+
+    <!-- ========= 1. Приложение для учета рабочего времени (логистика) ========= -->
+    <div class="project-section">
+        <h2>Разработка приложения для учета рабочего времени сотрудников отдела логистики ООО «ТАРГЕТ АГРО»</h2>
+        <div class="description">
+            Web-приложение для автоматизации табеля, расчета overtime и интеграции с 1С. Проект включал проектирование БД, интерфейса и отчётности.
+        </div>
+        <div class="images-container">
+            <img src="new/Рисунок11.png" class="project-image" alt="учет времени 1" onclick="enlargeImage(this)">
+            <img src="new/Рисунок12.png" class="project-image" alt="учет времени 2" onclick="enlargeImage(this)">
+            <img src="new/Рисунок13.png" class="project-image" alt="учет времени 3" onclick="enlargeImage(this)">
+            <img src="new/Рисунок14.png" class="project-image" alt="учет времени 4" onclick="enlargeImage(this)">
+            <img src="new/Рисунок15.png" class="project-image" alt="учет времени 5" onclick="enlargeImage(this)">
+        </div>
+    </div>
+
+    <!-- ========= 2. PostgreSQL ========= -->
+    <div class="project-section">
+        <h2>PostgreSQL</h2>
+        <div class="description">Работа с базами данных: создание, написание запросов, администрирование. Разработка хранимых процедур и оптимизация производительности.</div>
+        <div class="images-container">
+            <img src="new/постгре.png" class="project-image" alt="postgresql 1" onclick="enlargeImage(this)">
+            <img src="new/постгре2.png" class="project-image" alt="postgresql 2" onclick="enlargeImage(this)">
+        </div>
+    </div>
+
+    <!-- ========= 3. Excel ========= -->
+    <div class="project-section">
+        <h2>Excel</h2>
+        <div class="description">Анализ данных, создание диаграмм, работа с формулами и сводными таблицами. Построение прогнозных моделей и дашбордов.</div>
+        <div class="images-container">
+            <img src="new/ex.jpg" class="project-image" alt="excel 1" onclick="enlargeImage(this)">
+            <img src="new/ex1.jpg" class="project-image" alt="excel 2" onclick="enlargeImage(this)">
+        </div>
+    </div>
+
+    <!-- ========= 4. Разработка технического задания ========= -->
+    <div class="project-section">
+        <h2>Разработка технического задания</h2>
+        <div class="description">Создание подробного технического задания для IT-проекта: структура ТЗ, нефункциональные требования, дорожная карта.</div>
+        <div class="images-container">
+            <img src="foto/проекты/a4d088e8-9662-43de-8bd7-4979cef7678b.jpg" class="project-image" alt="техническое задание" onclick="enlargeImage(this)">
+        </div>
+    </div>
+
+    <!-- ========= 5. Microsoft Access ========= -->
+    <div class="project-section">
+        <h2>Microsoft Access</h2>
+        <div class="description">Создание баз данных с формами ввода и отчетами. Разработка реляционной схемы, запросов и макросов для автоматизации офисных процессов.</div>
+        <div class="images-container">
+            <img src="foto/проекты/7b6905dc-516b-4a69-a51e-355f54bbf57f.jpg" class="project-image" alt="Access" onclick="enlargeImage(this)">
+        </div>
+    </div>
+
+    <!-- ========= 6. Corel Draw ========= -->
+    <div class="project-section">
+        <h2>Corel Draw</h2>
+        <div class="description">Создание векторной графики, логотипов и полиграфической продукции. Брендбуки, дизайн упаковки и презентационные материалы.</div>
+        <div class="images-container">
+            <img src="foto/проекты/photo_5316806300404935344_y.jpg" class="project-image" alt="corel 1" onclick="enlargeImage(this)">
+            <img src="foto/проекты/photo_5316806300404935346_y.jpg" class="project-image" alt="corel 2" onclick="enlargeImage(this)">
+            <img src="foto/проекты/photo_5316806300404935347_y.jpg" class="project-image" alt="corel 3" onclick="enlargeImage(this)">
+            <img src="foto/проекты/photo_5316806300404935348_y.jpg" class="project-image" alt="corel 4" onclick="enlargeImage(this)">
+        </div>
+    </div>
+
+    <!-- ========= 7. Project Expert ========= -->
+    <div class="project-section">
+        <h2>Project Expert</h2>
+        <div class="description">Бизнес-планирование и финансовое моделирование проектов. Оценка инвестиционной привлекательности, cash flow, точки безубыточности.</div>
+        <div class="images-container">
+            <img src="new/proj.jpg" class="project-image" alt="Project Expert" onclick="enlargeImage(this)">
+        </div>
+    </div>
+
+    <!-- ========= 8. Python ========= -->
+    <div class="project-section">
+        <h2>Python</h2>
+        <div class="description">Программирование на Python для автоматизации задач и анализа данных. Парсинг, ETL-процессы, визуализация данных (Pandas, Matplotlib).</div>
+        <div class="images-container">
+            <img src="new/p.jpg" class="project-image" alt="python 1" onclick="enlargeImage(this)">
+            <img src="new/p1.jpg" class="project-image" alt="python 2" onclick="enlargeImage(this)">
+            <img src="new/p2.jpg" class="project-image" alt="python 3" onclick="enlargeImage(this)">
+            <img src="new/p3.jpg" class="project-image" alt="python 4" onclick="enlargeImage(this)">
+        </div>
+    </div>
+
+    <!-- футер с контактами -->
+    <div class="footer-contacts">
+        <p>📞 8 (924) 746-61-85 | ✉️ kalosaekaterina@gmail.com</p>
+        <p style="font-size: 0.8rem; margin-top: 0.3rem;">© Екатерина, портфолио проектов</p>
+    </div>
+</div>
+
+<a href="#" id="backToTop" class="back-to-top" onclick="scrollToTop(); return false;">↑</a>
+
+<!-- небольшая дополнительная стилизация для равномерного масштабирования — изображения выровнены по сетке -->
+</body>
+</html>

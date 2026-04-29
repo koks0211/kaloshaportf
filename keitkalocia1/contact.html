@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Контакты | Портфолио Екатерины</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #1a0406; color: #f0dbd4; line-height: 1.45; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 2rem 2rem; }
+        .star-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
+        .star-link {
+            background: #3d1518; width: 140px; height: 140px;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            transition: 0.25s; text-decoration: none; color: #f5cfc5; font-weight: 800; font-size: 0.6rem; /* было 1.2rem — уменьшено в 2 раза */
+        }
+        .star-link:hover { transform: scale(1.05); background: #872e28; color: white; }
+        .contact-block {
+            background: rgba(30, 10, 12, 0.9);
+            border: 1px solid #8f2e24;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .contact-block p { font-size: 1.6rem; margin: 1rem 0; }
+        .contact-block a { color: #e6a28f; text-decoration: none; border-bottom: 1px solid; }
+        .contact-img { margin-top: 1.5rem; }
+        .contact-img img { max-width: 280px; border-radius: 12px; border: 1px solid #ac463b; }
+        .footer-contacts { margin-top: 3rem; background: #240c0e; padding: 1.2rem; text-align: center; border-top: 2px solid #8b2a1f; }
+        @media (max-width: 700px) { .star-link { width: 110px; height: 110px; font-size: 0.45rem; } } /* было 0.9rem — уменьшено в 2 раза */
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="star-nav">
+        <a href="index.html" class="star-link">Главная</a>
+        <a href="one.html" class="star-link">1 курс</a>
+        <a href="ty.html" class="star-link">2 курс</a>
+        <a href="tri.html" class="star-link">3 курс</a>
+        <a href="he.html" class="star-link">4 курс</a>
+        <a href="proect.html" class="star-link">Проекты</a>
+    </div>
+
+    <div class="contact-block">
+        <p>📞 <strong>Телефон:</strong> <a href="tel:+79247466185">+7 (924) 746-61-85</a></p>
+        <p>✉️ <strong>Email:</strong> <a href="mailto:kalosaekaterina@gmail.com">kalosaekaterina@gmail.com</a></p>
+        <p>💬 Telegram: @kalosa_ekaterina</p>
+        <div class="contact-img">
+            <img src="foto/contact/photo_5316806300404935364_y.jpg" alt="Контактное фото">
+        </div>
+    </div>
+
+    <div class="footer-contacts">
+        <p>📞 8 (924) 746-61-85 | ✉️ kalosaekaterina@gmail.com</p>
+    </div>
+</div>
+</body>
+</html>

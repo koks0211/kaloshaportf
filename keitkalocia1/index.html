@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Портфолио | Калоша Екатерина</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a0406;  /* тёмно-красный фон */
+            color: #f0dbd4;
+            line-height: 1.45;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem;
+        }
+        /* звездообразные ссылки */
+        .star-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+            margin-top: 0.5rem;
+        }
+        .star-link {
+            background: #3d1518;
+            width: 160px;
+            height: 160px;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: 1px solid #a0352a;
+            box-shadow: 0 15px 25px -8px rgba(0,0,0,0.6);
+            background: linear-gradient(145deg, #4f1c1f, #2e0e11);
+            text-decoration: none;
+            color: #f5cfc5;
+        }
+        .star-link:hover {
+            transform: scale(1.05) rotate(2deg);
+            background: #872e28;
+            border-color: #e05a4a;
+            box-shadow: 0 0 18px rgba(200, 60, 40, 0.6);
+            color: white;
+        }
+        .star-link h3 {
+            font-size: 0.65rem;  /* было 1.3rem — уменьшено в 2 раза */
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+        .star-link p {
+            font-size: 0.325rem;  /* было 0.65rem — уменьшено в 2 раза */
+            opacity: 0.8;
+            padding: 0 0.5rem;
+        }
+        /* прямоугольные карточки */
+        .main-dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 2rem;
+            margin: 2rem 0 2.5rem;
+        }
+        .rect-card {
+            background: rgba(30, 10, 12, 0.85);
+            backdrop-filter: blur(6px);
+            border: 1px solid #8f2e24;
+            box-shadow: 0 20px 28px -12px black;
+            flex: 1;
+            min-width: 230px;
+            padding: 1.8rem;
+            border-radius: 0px;
+            transition: 0.2s;
+        }
+        .rect-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 1rem;
+            color: #e6a28f;
+            border-left: 5px solid #b53b2c;
+            padding-left: 0.8rem;
+        }
+        .skill-tag {
+            display: inline-block;
+            background: #2d1215;
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 0.3rem;
+            color: #fcd9cf;
+            border: 1px solid #ac463b;
+            border-radius: 30px;
+        }
+        .photo-circle {
+            flex-shrink: 0;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: #401a1d;
+            padding: 5px;
+            box-shadow: 0 18px 28px -8px black;
+        }
+        .photo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #b84c3c;
+        }
+        /* футер */
+        .footer-contacts {
+            margin-top: 3rem;
+            background: #240c0e;
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 2px solid #8b2a1f;
+        }
+        @media (max-width: 780px) {
+            .star-link {
+                width: 130px;
+                height: 130px;
+            }
+            .star-link h3 {
+                font-size: 0.55rem;  /* было 1.1rem — уменьшено в 2 раза */
+            }
+            .main-dashboard {
+                flex-direction: column;
+                align-items: center;
+            }
+            .rect-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- НАВИГАЦИЯ ЗВЕЗДАМИ -->
+    <div class="star-nav">
+        <a href="one.html" class="star-link">
+            <h3>1 курс</h3>
+
+        </a>
+        <a href="ty.html" class="star-link">
+            <h3>2 курс</h3>
+
+        </a>
+        <a href="tri.html" class="star-link">
+            <h3>3 курс</h3>
+
+        </a>
+        <a href="he.html" class="star-link">
+            <h3>4 курс</h3>
+
+        </a>
+        <a href="proect.html" class="star-link">
+            <h3>Проекты</h3>
+        </a>
+        <a href="contact.html" class="star-link">
+            <h3>Контакты</h3>
+        </a>
+    </div>
+
+    <!-- ГЛАВНЫЙ КОНТЕНТ -->
+    <div class="main-dashboard">
+        <div class="rect-card">
+            <h3>📖 Обо мне</h3>
+            <p style="margin-bottom: 0.8rem;">Студентка 4 курса Амурского педагогического колледжа, специальность «Информационные системы и программирование».</p>
+            <p>Увлекаюсь веб-разработкой, базами данных и дизайном.</p>
+        </div>
+        <div class="photo-circle">
+            <img src="new/1000067975.jpg" alt="Екатерина Калоша">
+        </div>
+        <div class="rect-card">
+            <h3>🧠 Навыки</h3>
+            <div>
+                <span class="skill-tag">HTML5/CSS3</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">SQL (PostgreSQL)</span>
+                <span class="skill-tag">Corel Draw</span>
+                <span class="skill-tag">Excel (анализ)</span>
+                <span class="skill-tag">Project Expert</span>
+                <span class="skill-tag">API / Flask</span>
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">Access</span>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">⭐ Постоянно развиваюсь, подтверждаю навыки сертификатами и грамотами.</p>
+        </div>
+    </div>
+
+    <div class="footer-contacts">
+        <p>📞 8 (924) 746-61-85 | ✉️ kalosaekaterina@gmail.com</p>
+        <p style="font-size: 0.7rem; margin-top: 0.3rem;">© 2026 Екатерина Калоша — портфолио разработчика</p>
+    </div>
+</div>
+</body>
+</html>
